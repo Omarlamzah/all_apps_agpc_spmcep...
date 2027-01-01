@@ -375,7 +375,7 @@ workflows:
     max_build_duration: 60
 
     integrations:
-      app_store_connect: agpc_app_store
+      app_store_connect: hicham_app_store
 
     environment:
       groups:
