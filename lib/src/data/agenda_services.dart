@@ -101,7 +101,8 @@ class AgendaActions {
     );
   }
 
-  Future<bool> shareSession(AgendaItem item, AppBrand brand) {
+  /// Shares [item] on WhatsApp with [link], or with the event's website.
+  Future<bool> shareSession(AgendaItem item, AppBrand brand, {String? link}) {
     final speaker = item.speakerName?.trim();
     final room = item.room?.trim();
     final text = StringBuffer()
@@ -111,7 +112,7 @@ class AgendaActions {
       );
     if (speaker?.isNotEmpty ?? false) text.writeln('🎙️ $speaker');
     if (room?.isNotEmpty ?? false) text.writeln('📍 $room');
-    final url = brand.websiteUrl ?? brand.registrationUrl;
+    final url = link ?? brand.websiteUrl ?? brand.registrationUrl;
     if (url?.trim().isNotEmpty ?? false) text.writeln(url);
 
     return launchUrl(

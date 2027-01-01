@@ -29,6 +29,10 @@ class EventApiClient {
                  'https://events.itechevent.com/api/public/api/public/mobile',
            );
 
+  /// Events whose built-in brand has no content: showing it offline would say
+  /// that nothing is published, so the failure is reported instead.
+  static const _withoutFallback = {'jiop'};
+
   final http.Client _client;
   final SharedPreferencesAsync? _preferences;
   final String _baseUrl;
@@ -68,8 +72,11 @@ class EventApiClient {
     final cached = await _readCache(eventCode);
     if (cached != null) return _decodeBrand(cached);
 
-    final staticFallback = AppBrand.brands[eventCode.toLowerCase()];
-    if (staticFallback != null) return staticFallback;
+    final key = eventCode.toLowerCase();
+    final staticFallback = AppBrand.brands[key];
+    if (staticFallback != null && !_withoutFallback.contains(key)) {
+      return staticFallback;
+    }
 
     if (failure case final EventApiException exception) throw exception;
     throw const EventApiException(

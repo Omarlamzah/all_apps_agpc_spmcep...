@@ -266,6 +266,20 @@ class AppBrand {
         AppFeature.board,
       },
     ),
+    'jiop': AppBrand(
+      code: 'JIOP',
+      name: 'JIOP',
+      fullName: "Journ\u00e9es Internationales d'Ophtalmologie Pratique",
+      primaryColor: Color(0xFF21409A),
+      secondaryColor: Color(0xFFEF4444),
+      location: 'Marrakech, Maroc',
+      specialty: 'Ophtalmologie',
+      features: {
+        AppFeature.program,
+        AppFeature.eposters,
+        AppFeature.liveStream,
+      },
+    ),
     'amg11': AppBrand(
       code: 'amg11',
       name: 'AMG 11',

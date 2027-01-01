@@ -82,6 +82,28 @@ Before the first SOMCEP build:
 
 The workflow uploads to App Store Connect TestFlight without automatically submitting the app for App Review.
 
+## JIOP 2027
+
+Journées Internationales d'Ophtalmologie Pratique (API event 17, code `JIOP`).
+
+```bash
+flutter run --flavor jiop --dart-define=APP_FLAVOR=jiop
+flutter build apk --release --flavor jiop --dart-define=APP_FLAVOR=jiop
+```
+
+Android application ID and iOS bundle ID: `ma.congress.jiop`. For iOS, create
+the app record in App Store Connect with that bundle ID, then run the
+`JIOP 2027 - iOS TestFlight` workflow in Codemagic.
+
+JIOP has its own interface, in `lib/src/screens/jiop/`; every other flavor uses
+`HomeScreen`. Its content comes from the API. `JIOP_2027_phpmyadmin.sql` fills
+the event with the 2026 programme, labelled "Édition 2026" in the app until 2027
+sessions are published. `JIOP_2027_medias.zip` holds the photos, logos and PDF;
+extract it into the API's `storage/app/public/`.
+
+To run against another API, add
+`--dart-define=API_URL=http://host/api/public/api/public/mobile`.
+
 ## AMA iOS build
 
 Select `AMA 2026 - iOS TestFlight` in Codemagic. This workflow prepares the

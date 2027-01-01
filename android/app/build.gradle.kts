@@ -58,6 +58,7 @@ android {
         create("ama") { dimension = "congress"; applicationId = "ma.congress.ama"; resValue("string", "app_name", "AMA") }
         create("smcpre") { dimension = "congress"; applicationId = "ma.congress.smcpre"; resValue("string", "app_name", "SMCPRE") }
         create("amg11") { dimension = "congress"; applicationId = "ma.congress.amg11fes"; resValue("string", "app_name", "AMG 11") }
+        create("jiop") { dimension = "congress"; applicationId = "ma.congress.jiop"; resValue("string", "app_name", "JIOP") }
     }
 
     buildTypes {

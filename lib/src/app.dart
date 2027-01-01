@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import 'config/app_brand.dart';
 import 'data/event_api_client.dart';
 import 'screens/home_screen.dart';
+import 'screens/jiop/jiop_app.dart';
+import 'screens/jiop/jiop_theme.dart';
 
 typedef BrandLoader = Future<AppBrand> Function(String eventCode);
 
@@ -25,10 +28,17 @@ class _CongressAppState extends State<CongressApp> {
     _loadBrand();
   }
 
+  Future<AppBrand> _fetchBrand() =>
+      (widget.brandLoader ?? EventApiClient().fetchBrand)(widget.brand.code);
+
   void _loadBrand() {
-    brandFuture = (widget.brandLoader ?? EventApiClient().fetchBrand)(
-      widget.brand.code,
-    );
+    brandFuture = _fetchBrand();
+  }
+
+  /// Loads the event again while the current one stays on screen.
+  Future<void> _refreshBrand() async {
+    final brand = await _fetchBrand();
+    if (mounted) setState(() => brandFuture = SynchronousFuture(brand));
   }
 
   @override
@@ -37,6 +47,18 @@ class _CongressAppState extends State<CongressApp> {
       future: brandFuture,
       builder: (context, snapshot) {
         final brand = snapshot.data ?? widget.brand;
+        if (isJiop(widget.brand)) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: brand.name,
+            theme: jiopTheme(brand),
+            home: snapshot.connectionState == ConnectionState.waiting
+                ? const JiopLoadingScreen()
+                : snapshot.hasError
+                ? JiopErrorScreen(onRetry: () => setState(_loadBrand))
+                : JiopApp(brand: brand, onRefresh: _refreshBrand),
+          );
+        }
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           title: brand.name,
