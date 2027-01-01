@@ -387,7 +387,8 @@ workflows:
         # Update of the published "JIOP 2026" app, which keeps its bundle ID.
         BUNDLE_ID: com.medkabnet.jiop2026
       flutter: 3.41.6
-      xcode: latest
+      # Pinned: Xcode 27 rejects the iOS 13.0 target still set by some pods.
+      xcode: 26.6
       cocoapods: default
 
     cache:
