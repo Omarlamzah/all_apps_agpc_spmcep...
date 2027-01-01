@@ -384,7 +384,8 @@ workflows:
         APP_FLAVOR: jiop
         APP_NAME: "JIOP"
         API_URL: https://events.itechevent.com/api/public/api/public/mobile
-        BUNDLE_ID: ma.congress.jiop
+        # Update of the published "JIOP 2026" app, which keeps its bundle ID.
+        BUNDLE_ID: com.medkabnet.jiop2026
       flutter: 3.41.6
       xcode: latest
       cocoapods: default
@@ -427,7 +428,7 @@ workflows:
       - name: Build signed JIOP IPA
         script: |
           flutter build ipa --release \
-            --build-name=1.0.0 \
+            --build-name=3.0.0 \
             --build-number=$PROJECT_BUILD_NUMBER \
             --dart-define=APP_FLAVOR=$APP_FLAVOR \
             --dart-define=API_URL=$API_URL \

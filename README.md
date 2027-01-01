@@ -91,9 +91,9 @@ flutter run --flavor jiop --dart-define=APP_FLAVOR=jiop
 flutter build apk --release --flavor jiop --dart-define=APP_FLAVOR=jiop
 ```
 
-Android application ID and iOS bundle ID: `ma.congress.jiop`. For iOS, create
-the app record in App Store Connect with that bundle ID, then run the
-`JIOP 2027 - iOS TestFlight` workflow in Codemagic.
+Android application ID: `ma.congress.jiop`. On iOS this is an update of the
+published "JIOP 2026" app, bundle ID `com.medkabnet.jiop2026`, starting at
+version 3.0.0: run `JIOP 2027 - iOS TestFlight` in Codemagic.
 
 JIOP has its own interface, in `lib/src/screens/jiop/`; every other flavor uses
 `HomeScreen`. Its content comes from the API. `JIOP_2027_phpmyadmin.sql` fills
